@@ -19,9 +19,7 @@ button { font: inherit; }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font: 800 27px/1 var(--heading); letter-spacing: -1.6px; }
 .brand-dot { color: #3987bd; }
-.brand-mark { width: 25px; height: 25px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; transform: rotate(-8deg); }
-.brand-mark span { background: #4b91bf; border-radius: 2px 6px 2px 6px; }
-.brand-mark span:nth-child(2), .brand-mark span:nth-child(3) { background: #a6cde5; }
+.brand-mark { display: block; width: 40px; height: 40px; flex: none; }
 .navigation { display: flex; gap: 38px; align-items: center; }
 .navigation > a:not(.button) { font-size: 13px; font-weight: 600; text-decoration: none; }
 .navigation > a:not(.button):hover, .text-link:hover, .footer a:hover { color: #2e729f; }
