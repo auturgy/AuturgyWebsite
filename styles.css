@@ -19,7 +19,7 @@ button { font: inherit; }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font: 800 27px/1 var(--heading); letter-spacing: -1.6px; }
 .brand-dot { color: #3987bd; }
-.brand-mark { display: block; width: 40px; height: 40px; flex: none; }
+.brand-mark { display: block; width: 40px; height: 40px; flex: none; transform: none; }
 .navigation { display: flex; gap: 38px; align-items: center; }
 .navigation > a:not(.button) { font-size: 13px; font-weight: 600; text-decoration: none; }
 .navigation > a:not(.button):hover, .text-link:hover, .footer a:hover { color: #2e729f; }
