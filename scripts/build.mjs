@@ -1,0 +1,17 @@
+import { copyFile, mkdir, readdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+
+const root = new URL("../", import.meta.url);
+const output = new URL("../dist/", import.meta.url);
+const files = ["index.html", "styles.css", "script.js", "favicon.svg", "_headers"];
+
+await mkdir(output, { recursive: true });
+const unexpected = (await readdir(output)).filter((name) => !files.includes(name));
+if (unexpected.length) {
+  throw new Error(`Unexpected files in ${fileURLToPath(output)}: ${unexpected.join(", ")}. Remove them before building.`);
+}
+
+for (const file of files) {
+  await copyFile(new URL(file, root), new URL(file, output));
+}
+console.log(`Built ${files.length} public files in dist/`);
