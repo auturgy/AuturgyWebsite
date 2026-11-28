@@ -13,8 +13,9 @@ export function onRequestGet({ env }) {
 
 export async function onRequestPost({ request, env }) {
   const required = ["TURNSTILE_SECRET_KEY", "CF_ACCOUNT_ID", "CF_EMAIL_API_TOKEN", "CONTACT_FROM", "CONTACT_TO"];
-  if (required.some((key) => !env[key])) {
-    console.error("Contact form server configuration is incomplete");
+  const missing = required.filter((key) => !env[key]);
+  if (missing.length) {
+    console.error("Contact form server configuration is incomplete; missing:", missing.join(", "));
     return json({ error: "The contact form is currently unavailable. Please try again later." }, 503);
   }
   if (request.headers.get("Origin") !== new URL(request.url).origin) {

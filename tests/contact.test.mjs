@@ -70,6 +70,20 @@ test("foreign origins and invalid input are rejected before verification", async
   assert.equal((await onRequestPost({ request: request({ name: "", email: "bad", message: "", token: "" }), env })).status, 400);
 });
 
+test("incomplete server configuration reports missing names without exposing values", async () => {
+  const originalError = console.error;
+  const logs = [];
+  console.error = (...args) => logs.push(args.join(" "));
+  try {
+    const response = await onRequestPost({ request: request(), env: { ...env, CONTACT_TO: "" } });
+    assert.equal(response.status, 503);
+    assert.match(logs[0], /CONTACT_TO/);
+    assert.doesNotMatch(logs[0], /secret-key|api-token|sender@example\.test/);
+  } finally {
+    console.error = originalError;
+  }
+});
+
 test("suppressed or failed deliveries are not reported as success", async () => {
   let calls = 0;
   globalThis.fetch = async () => {
