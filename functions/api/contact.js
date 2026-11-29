@@ -3,6 +3,8 @@ const json = (body, status = 200) => Response.json(body, {
   headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
 });
 
+const categories = new Set(["Lighting", "Comfort", "Energy", "Security", "Safety", "Routines", "Shading", "Garden", "Alerts"]);
+
 export function onRequestGet({ env }) {
   if (!env.TURNSTILE_SITE_KEY) {
     console.error("TURNSTILE_SITE_KEY is not configured");
@@ -46,6 +48,12 @@ export async function onRequestPost({ request, env }) {
       typeof token !== "string" || !token || token.length > 2048) {
     return json({ error: "Please check your details and complete the verification." }, 400);
   }
+  const selected = data.categories === undefined ? [] : data.categories;
+  if (!Array.isArray(selected) || selected.length > categories.size ||
+      selected.some((category) => typeof category !== "string" || !categories.has(category)) ||
+      new Set(selected).size !== selected.length) {
+    return json({ error: "Please check the selected automation categories." }, 400);
+  }
 
   try {
     const verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
@@ -69,7 +77,7 @@ export async function onRequestPost({ request, env }) {
         from: env.CONTACT_FROM,
         to: env.CONTACT_TO,
         subject: "New Auturgy website enquiry",
-        text: `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`,
+        text: `Name: ${name.trim()}\nEmail: ${email.trim()}\nAutomation interests: ${selected.length ? selected.join(", ") : "None selected"}\n\n${message.trim()}`,
       }),
     });
     const emailResult = await emailResponse.json();

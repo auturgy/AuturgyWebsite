@@ -85,6 +85,18 @@ h2 { margin-bottom: 0; font-size: clamp(39px, 4vw, 56px); line-height: 1.13; fon
 .service-number { position: absolute; top: 30px; right: 27px; color: #aebfca; font-size: 10px; }
 .service-card h3 { margin-bottom: 12px; font-size: 17px; letter-spacing: -.03em; }
 .service-card p { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.services-more { margin-top: 30px; }
+.ideas-hero { padding: 85px 0 90px; background: #e7f1f7; }
+.ideas-intro { max-width: 600px; margin-bottom: 30px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.ideas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.idea-card { padding: 30px; border: 1px solid #e3ebf1; border-radius: 5px; background: #fff; }
+.idea-number { color: #397ba6; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.idea-card h3 { margin: 22px 0 12px; font-size: 20px; letter-spacing: -.03em; }
+.idea-card p, .idea-card li { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.idea-card ul { margin: 20px 0 0; padding-left: 18px; }
+.idea-card li + li { margin-top: 8px; }
+.ideas-note { max-width: 850px; margin: 30px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.ideas-contact { padding-top: 80px; padding-bottom: 85px; }
 .approach { padding-top: 20px; }
 .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11%; align-items: center; }
 .approach-art { position: relative; display: grid; min-height: 530px; overflow: hidden; place-items: center; background: #d6eaf5; border-radius: 5px; }
@@ -126,7 +138,13 @@ details p { max-width: 570px; padding: 0 28px 20px 0; margin: 0; color: var(--mu
 .contact-form { position: relative; display: grid; gap: 18px; max-width: 650px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .contact-form label { display: grid; gap: 8px; color: #e0edf5; font-size: 12px; font-weight: 700; }
-.contact-form input, .contact-form textarea { width: 100%; padding: 13px; border: 1px solid #7599b0; border-radius: 4px; background: #f5f8fb; color: var(--ink); font: 14px var(--body); }
+.contact-form input:not([type="checkbox"]), .contact-form textarea { width: 100%; padding: 13px; border: 1px solid #7599b0; border-radius: 4px; background: #f5f8fb; color: var(--ink); font: 14px var(--body); }
+.category-fieldset { padding: 0; margin: 0; border: 0; }
+.category-fieldset legend { margin-bottom: 12px; color: #e0edf5; font-size: 12px; font-weight: 700; }
+.category-fieldset legend span { font-weight: 400; }
+.category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.contact-form .category-grid label { display: flex; align-items: center; gap: 8px; font-weight: 400; cursor: pointer; }
+.category-grid input { width: 16px; height: 16px; margin: 0; accent-color: #80bfe3; }
 .contact-form textarea { resize: vertical; }
 .contact-form .button { justify-self: start; border: 0; cursor: pointer; }
 .contact-form .button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
@@ -147,6 +165,7 @@ details p { max-width: 570px; padding: 0 28px 20px 0; margin: 0; color: var(--mu
   .hero-grid { gap: 4%; }
   .hero-art { height: 500px; }
   .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .ideas-grid { grid-template-columns: repeat(2, 1fr); }
   .service-card { min-height: 220px; }
   .assistant-inner { grid-template-columns: auto 1fr 1fr; }
   .assistant-inner .text-link { grid-column: 2 / -1; }
@@ -172,6 +191,7 @@ details p { max-width: 570px; padding: 0 28px 20px 0; margin: 0; color: var(--mu
   .climate-card { right: 12px; bottom: 65px; }
   .benefit-inner { min-height: 0; padding-top: 19px; padding-bottom: 19px; flex-wrap: wrap; justify-content: flex-start; gap: 12px 25px; font-size: 11px; }
   .section { padding: 80px 0; }
+  .ideas-hero { padding: 65px 0; }
   .section-heading { display: block; }
   .section-heading > p { margin-top: 22px; }
   .service-grid { gap: 10px; }
@@ -187,12 +207,14 @@ details p { max-width: 570px; padding: 0 28px 20px 0; margin: 0; color: var(--mu
   .contact-inner { padding-top: 80px; padding-bottom: 85px; }
   .contact-decoration { top: 15px; right: -120px; font-size: 300px; }
   .form-row { grid-template-columns: 1fr; }
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-inner { flex-wrap: wrap; }
   .footer-inner > p { width: 100%; order: 2; }
   .footer-inner > div { gap: 16px; }
 }
 @media (max-width: 390px) {
   .service-grid { grid-template-columns: 1fr; }
+  .ideas-grid { grid-template-columns: 1fr; }
   .service-card { min-height: 0; }
   .service-icon { margin-bottom: 24px; }
   .hero-actions { gap: 20px; }

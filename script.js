@@ -1,21 +1,3 @@
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".navigation");
-
-menuButton.addEventListener("click", () => {
-  const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", String(!isOpen));
-  navigation.classList.toggle("is-open", !isOpen);
-});
-
-navigation.addEventListener("click", (event) => {
-  if (event.target.closest("a")) {
-    menuButton.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("is-open");
-  }
-});
-
-document.querySelector("#year").textContent = new Date().getFullYear();
-
 const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
 const submitButton = contactForm.querySelector('button[type="submit"]');
@@ -79,6 +61,7 @@ contactForm.addEventListener("submit", async (event) => {
         name: formData.get("name"),
         email: formData.get("email"),
         message: formData.get("message"),
+        categories: formData.getAll("categories"),
         token,
       }),
     });

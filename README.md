@@ -112,7 +112,7 @@ Store secrets in Cloudflare's encrypted secret fields, not in GitHub, source fil
 
 ### 8. Verify before launch
 
-1. Visit each intended HTTPS hostname in a browser. Check the layout, navigation and contact form. Complete Turnstile and send a test enquiry; confirm that it reaches the intended mailbox and check spam if necessary. The function treats a queued message as accepted, so check the mailbox rather than relying solely on the on-screen success message. The visitor's email is included in the message body; it is not automatically set as the reply-to address.
+1. Visit each intended HTTPS hostname in a browser. Check the layout, navigation and contact form. Complete Turnstile and send a test enquiry with some optional automation categories selected; confirm that the message and selections reach the intended mailbox and check spam if necessary. The function treats a queued message as accepted, so check the mailbox rather than relying solely on the on-screen success message. The visitor's email is included in the message body; it is not automatically set as the reply-to address.
 2. Check that the function is deployed: opening `https://auturgy.com.au/api/contact` should return JSON containing the **public** site key, not an HTML page or a 503. Never publish or share the secret key.
 3. Confirm an unverified submission is rejected without sending an email:
 

@@ -44,6 +44,33 @@ test("verified enquiries are sent using server-side addresses", async () => {
   const email = JSON.parse(calls[1].options.body);
   assert.equal(email.to, env.CONTACT_TO);
   assert.match(email.text, /Please help/);
+  assert.match(email.text, /Automation interests: None selected/);
+});
+
+test("selected categories are included in the delivered enquiry", async () => {
+  let email;
+  globalThis.fetch = async (url, options) => {
+    if (url.includes("siteverify")) return Response.json({ success: true, action: "contact", hostname: "auturgy.com.au" });
+    email = JSON.parse(options.body);
+    return Response.json({ success: true, result: { delivered: [env.CONTACT_TO] } });
+  };
+  const response = await onRequestPost({
+    request: request({ name: "Alex", email: "alex@example.test", message: "Please help", token: "verified-token", categories: ["Lighting", "Energy"] }),
+    env,
+  });
+  assert.equal(response.status, 200);
+  assert.match(email.text, /Automation interests: Lighting, Energy/);
+});
+
+test("invalid category selections are rejected before verification", async () => {
+  globalThis.fetch = async () => { throw new Error("unexpected fetch"); };
+  for (const categories of [["Other"], ["Lighting", "Lighting"], "Lighting", [null]]) {
+    const response = await onRequestPost({
+      request: request({ name: "Alex", email: "alex@example.test", message: "Please help", token: "verified-token", categories }),
+      env,
+    });
+    assert.equal(response.status, 400);
+  }
 });
 
 test("invalid verification never sends email", async () => {
