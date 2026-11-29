@@ -125,7 +125,7 @@ Store secrets in Cloudflare's encrypted secret fields, not in GitHub, source fil
 
    A configured deployment should respond with HTTP 400, not success. Replace both hostnames together if testing another domain.
 4. Inspect the static page headers with `curl -I https://auturgy.com.au/`: check Content Security Policy, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and HSTS. `_headers` applies to static assets, not Pages Function responses; the function sets its own cache and content-type headers.
-5. Use browser developer tools to inspect network requests: the site's own assets and form endpoint should use the site origin; Turnstile requests go to Cloudflare. Do not enable injected analytics or other third-party assets if the site must remain self-contained.
+5. Use browser developer tools to inspect network requests: the site's own assets and form endpoint should use the site origin; Turnstile requests go to Cloudflare. Home Assistant links open its external website in a new tab when selected. Do not enable injected analytics or other third-party assets if the site must remain self-contained.
 6. Configure appropriate Cloudflare rate limiting or other abuse controls for `/api/contact`: Turnstile is not a substitute for rate limiting. Check how those controls interact with valid submissions. Review privacy notices, mailbox access and retention before launch.
 
 ### Troubleshooting and updates

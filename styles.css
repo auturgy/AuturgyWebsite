@@ -12,6 +12,8 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--body); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
+.inline-link { text-decoration: underline; text-decoration-color: #82aeca; text-underline-offset: .15em; }
+.inline-link:hover { color: #2e729f; }
 button { font: inherit; }
 .container { width: min(100% - 96px, 1280px); margin-inline: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -110,8 +112,8 @@ h2 { margin-bottom: 0; font-size: clamp(39px, 4vw, 56px); line-height: 1.13; fon
 details { border-bottom: 1px solid var(--line); }
 summary { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 22px 0; cursor: pointer; list-style: none; font-family: var(--heading); font-size: 14px; font-weight: 700; }
 summary::-webkit-details-marker { display: none; }
-summary span { color: #6199bb; font-size: 22px; font-weight: 400; }
-details[open] summary span { transform: rotate(45deg); }
+summary .faq-icon { color: #6199bb; font-size: 22px; font-weight: 400; }
+details[open] summary .faq-icon { transform: rotate(45deg); }
 details p { max-width: 570px; padding: 0 28px 20px 0; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .contact { overflow: hidden; background: #203d53; color: #f5f8fb; }
 .contact-inner { position: relative; padding-top: 100px; padding-bottom: 105px; }
