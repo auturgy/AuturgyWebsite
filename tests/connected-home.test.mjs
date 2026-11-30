@@ -13,6 +13,6 @@ test("the automation illustration exposes each idea as a labelled disclosure", a
     assert.ok(description.length > 0);
     assert.ok(stylesheet.includes(`.${className} summary`), `${className} has no position`);
   }
-  assert.match(page, /href="connected-home\.css\?v=1"/);
+  assert.match(page, /href="connected-home\.css\?v=4"/);
   assert.ok(build.includes('"connected-home.css"'));
 });
