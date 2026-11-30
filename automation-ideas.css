@@ -1,0 +1,16 @@
+.ideas-section .idea-card {
+  background-color: #fff;
+  background-position: center;
+  background-size: cover;
+}
+.ideas-section .idea-card p, .ideas-section .idea-card li { color: #344c5c; }
+.ideas-section .idea-number { color: #245c80; }
+.idea-lighting { background-image: linear-gradient(#ffffffd9, #ffffffd9), url("idea-lighting.webp"); }
+.idea-comfort { background-image: linear-gradient(#ffffffd9, #ffffffd9), url("idea-comfort.webp"); }
+.idea-energy { background-image: linear-gradient(#ffffffd9, #ffffffd9), url("idea-energy.webp"); }
+.idea-security { background-image: linear-gradient(#ffffffd9, #ffffffd9), url("idea-security.webp"); }
+.idea-safety { background-image: linear-gradient(#ffffffd9, #ffffffd9), url("idea-safety.webp"); }
+.idea-routines { background-image: linear-gradient(#ffffffd9, #ffffffd9), url("idea-routines.webp"); }
+.idea-shading { background-image: linear-gradient(#ffffffd9, #ffffffd9), url("idea-shading.webp"); }
+.idea-garden { background-image: linear-gradient(#ffffffd9, #ffffffd9), url("idea-garden.webp"); }
+.idea-alerts { background-image: linear-gradient(#ffffffd9, #ffffffd9), url("idea-alerts.webp"); }
