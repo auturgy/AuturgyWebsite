@@ -56,11 +56,18 @@ h1 em, h2 em { color: #3983b5; font-family: Georgia, serif; font-weight: 400; }
 h2 { margin-bottom: 0; font-size: clamp(39px, 4vw, 56px); line-height: 1.13; font-weight: 600; letter-spacing: -.055em; }
 .section-heading > p { max-width: 350px; margin-bottom: 4px; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.service-card { position: relative; min-height: 250px; padding: 26px; background: #fff; border: 1px solid #e3ebf1; border-radius: 5px; }
-.service-icon { display: grid; width: 46px; height: 46px; place-items: center; margin-bottom: 50px; border-radius: 5px; background: #eaf4fa; color: #4b91bd; font-size: 27px; }
-.service-number { position: absolute; top: 30px; right: 27px; color: #aebfca; font-size: 10px; }
+.service-card { position: relative; display: flex; flex-direction: column; min-height: 330px; padding: 26px; color: #fff; background-color: #172b3b; background-size: cover; background-position: center; border-radius: 5px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px #172b3b30; }
+.service-card:focus-visible { outline: 3px solid #3983b5; outline-offset: 4px; }
+.service-lighting { background-image: linear-gradient(180deg, #102637aa, #102637f2), url("service-lighting.webp"); }
+.service-comfort { background-image: linear-gradient(180deg, #102637aa, #102637f2), url("service-comfort.webp"); }
+.service-awareness { background-image: linear-gradient(180deg, #102637aa, #102637f2), url("service-awareness.webp"); }
+.service-routines { background-image: linear-gradient(180deg, #102637aa, #102637f2), url("service-routines.webp"); }
+.service-icon { display: grid; width: 46px; height: 46px; place-items: center; margin-bottom: auto; border-radius: 5px; background: #eaf4fa; color: #245c80; font-size: 27px; }
+.service-number { position: absolute; top: 30px; right: 27px; color: #fff; font-size: 10px; }
 .service-card h3 { margin-bottom: 12px; font-size: 17px; letter-spacing: -.03em; }
-.service-card p { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.service-card p { margin-bottom: 18px; color: #fff; font-size: 13px; line-height: 1.7; }
+.service-link { font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .services-more { margin-top: 30px; }
 .ideas-hero { padding: 85px 0 90px; background: #e7f1f7; }
 .ideas-hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6%; }
@@ -153,7 +160,7 @@ details p { max-width: 570px; padding: 0 28px 20px 0; margin: 0; color: var(--mu
   .service-grid { grid-template-columns: repeat(2, 1fr); }
   .ideas-grid { grid-template-columns: repeat(2, 1fr); }
   .protocols-grid { grid-template-columns: 1fr; }
-  .service-card { min-height: 220px; }
+  .service-card { min-height: 300px; }
   .assistant-inner { grid-template-columns: auto 1fr 1fr; }
   .assistant-inner .text-link { grid-column: 2 / -1; }
 }
@@ -180,8 +187,7 @@ details p { max-width: 570px; padding: 0 28px 20px 0; margin: 0; color: var(--mu
   .section-heading { display: block; }
   .section-heading > p { margin-top: 22px; }
   .service-grid { gap: 10px; }
-  .service-card { min-height: 240px; padding: 20px; }
-  .service-icon { margin-bottom: 36px; }
+  .service-card { min-height: 300px; padding: 20px; }
   .service-number { top: 24px; right: 20px; }
   .approach { padding-top: 0; }
   .approach-grid { grid-template-columns: 1fr; gap: 48px; }
@@ -200,11 +206,12 @@ details p { max-width: 570px; padding: 0 28px 20px 0; margin: 0; color: var(--mu
 @media (max-width: 390px) {
   .service-grid { grid-template-columns: 1fr; }
   .ideas-grid { grid-template-columns: 1fr; }
-  .service-card { min-height: 0; }
+  .service-card { min-height: 260px; }
   .service-icon { margin-bottom: 24px; }
   .hero-actions { gap: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button { transition: none; }
+  .service-card { transition: none; }
 }
