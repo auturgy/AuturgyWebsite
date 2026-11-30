@@ -31,6 +31,8 @@ Cloudflare features, limits and pricing depend on the account and plan; check th
 
    The tests use mocked Cloudflare responses and do not send enquiries. The build copies only the public assets and `_headers` to `dist`. If that directory contains unexpected files, the build fails rather than publishing them.
 
+   Automation detail pages are generated in `dist` from `scripts/automation-pages.mjs`. Their cartoon scenes are defined in `scripts/automation-scenes.mjs` and animated by `automation-detail.css`. After changing these files, run the build before previewing links from the automation ideas page. The scenes respect reduced-motion preferences and have text descriptions.
+
 2. Create an empty repository on GitHub (do not initialise it with a README or licence, as this project already contains them). Choose its visibility according to your needs and GPL obligations.
 3. If this directory is not already a Git repository, initialise it and make the first commit. Review the files first and do not add credentials, `.env` or `.dev.vars` files.
 

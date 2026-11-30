@@ -1,8 +1,14 @@
 .ideas-section .idea-card {
+  position: relative;
   background-color: #fff;
   background-position: center;
   background-size: cover;
 }
+.ideas-section .idea-card h3 a { text-decoration: none; }
+.ideas-section .idea-card h3 a::after { position: absolute; inset: 0; content: ""; }
+.ideas-section .idea-card:hover, .ideas-section .idea-card:focus-within { outline: 3px solid #4b91bf; outline-offset: 3px; }
+.ideas-section .idea-card h3 a:focus-visible { outline: none; }
+.ideas-section .idea-card h3 a::before { content: "Explore this idea ↗"; position: static; display: block; float: right; margin-left: 10px; color: #245c80; font-size: 11px; letter-spacing: 0; }
 .ideas-section .idea-card p, .ideas-section .idea-card li { color: #344c5c; }
 .ideas-section .idea-number { color: #245c80; }
 .idea-lighting { background-image: linear-gradient(#ffffffd9, #ffffffd9), url("idea-lighting.webp"); }

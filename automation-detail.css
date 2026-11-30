@@ -1,0 +1,68 @@
+.detail-image { display: block; width: 100%; height: auto; border-radius: 6px; }
+.detail-back { margin: 24px 0 0; }
+.detail-components { padding-top: 0; }
+.flow-demo { margin: 0; padding: 28px; border: 1px solid #d7e3ec; border-radius: 6px; background: #e7f1f7; }
+.flow-demo figcaption { margin-bottom: 20px; color: #344c5c; font-size: 13px; line-height: 1.6; }
+.flow-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0; margin: 0; list-style: none; }
+.flow-play { margin: 0 12px 20px 0; padding: 10px 15px; border: 0; border-radius: 4px; background: #172b3b; color: #fff; font-weight: 700; cursor: pointer; }
+.flow-play:hover { background: #294e68; }
+.flow-status { color: #344c5c; font-size: 13px; }
+.flow-step { display: flex; align-items: center; gap: 14px; min-height: 100px; padding: 18px; border: 2px solid #a9cadc; border-radius: 5px; background: #fff; color: #172b3b; }
+.flow-number { display: grid; flex: none; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: #d7eaf6; color: #245c80; font-size: 13px; font-weight: 700; }
+.flow-caption { margin: 20px 0 0; color: #344c5c; font-size: 14px; line-height: 1.7; }
+.scene { display: block; width: 100%; max-width: 800px; height: auto; margin: 0 auto 24px; border-radius: 8px; overflow: hidden; }
+.scene-text { fill: #294a60; font: 700 28px sans-serif; }
+.scene-small { fill: #52758b; font: 700 16px sans-serif; letter-spacing: 1px; }
+.flow-demo.is-playing .scene { animation: scene-timeline 7s linear forwards; }
+.person-walk { transform: translate(-120px, 33px); }
+.flow-demo.is-playing .person-walk { animation: walk-in 7s ease-out forwards; }
+.flow-demo.is-playing .leg-one { animation: step-one .45s alternate 6; transform-origin: 134px 224px; }
+.flow-demo.is-playing .leg-two { animation: step-two .45s alternate 6; transform-origin: 157px 224px; }
+.flow-demo.is-playing .sensor-wave, .flow-demo.is-playing .sensor-pulse { animation: detect 7s forwards; }
+.flow-demo.is-playing .light-glow { animation: light-on 7s forwards; }
+.flow-demo.is-playing .signal { animation: detect 7s forwards; }
+.flow-demo.is-playing .heat { animation: appear 7s forwards; }
+.energy-bar { transform: scaleY(.3); transform-origin: 305px 237px; }
+.flow-demo.is-playing .energy-bar { animation: energy-rise 7s forwards; }
+.flow-demo.is-playing .phone-alert { animation: alert-appear 7s forwards; }
+.door-open { transform-origin: 111px 184px; }
+.flow-demo.is-playing .door-open { animation: door-opens 7s forwards; }
+.flow-demo.is-playing .water-drop { animation: drip 7s forwards; }
+.flow-demo.is-playing .water-puddle { animation: puddle 7s forwards; }
+.flow-demo.is-playing .button-press { animation: press-button 7s forwards; }
+.flow-demo.is-playing .routine-temp-before { animation: disappear 7s forwards; }
+.flow-demo.is-playing .routine-temp-after { animation: appear 7s forwards; }
+.flow-demo.is-playing .sun-rise { animation: sunrise 7s forwards; }
+.blind-open { transform-box: fill-box; transform-origin: top; }
+.flow-demo.is-playing .blind-open { animation: blind-lift 7s forwards; }
+.flow-demo.is-playing .spray { animation: water-spray 7s forwards; }
+.wash-spin { transform-origin: 245px 214px; }
+.flow-demo.is-playing .wash-spin { animation: washing 7s forwards; }
+.flow-demo.is-playing .power-line { animation: power-down 7s forwards; }
+@keyframes scene-timeline { from, to { opacity: 1; } }
+@keyframes walk-in { 0% { transform: translate(-120px, 33px); } 38%, 100% { transform: translate(120px, 33px); } }
+@keyframes step-one { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes step-two { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+@keyframes detect { 0%, 28% { opacity: 0; } 38%, 55% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes light-on { 0%, 42% { opacity: 0; } 55%, 100% { opacity: .8; } }
+@keyframes appear { 0%, 45% { opacity: 0; } 58%, 100% { opacity: 1; } }
+@keyframes disappear { 0%, 45% { opacity: 1; } 58%, 100% { opacity: 0; } }
+@keyframes alert-appear { 0%, 65% { opacity: 0; } 75%, 100% { opacity: 1; } }
+@keyframes energy-rise { 0%, 18% { transform: scaleY(.3); } 48%, 100% { transform: scaleY(1); } }
+@keyframes door-opens { 0%, 12% { transform: scaleX(1); } 35%, 100% { transform: scaleX(.35); } }
+@keyframes drip { 0%, 10% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 36% { opacity: 1; transform: translateY(110px); } 40%, 100% { opacity: 0; transform: translateY(110px); } }
+@keyframes puddle { 0%, 30% { opacity: 0; } 45%, 100% { opacity: 1; } }
+@keyframes press-button { 0%, 10% { transform: translate(-45px, 42px); } 30%, 43% { transform: translate(0, 0); } 60%, 100% { transform: translate(-45px, 42px); } }
+@keyframes sunrise { 0%, 10% { transform: translateY(0); } 50%, 100% { transform: translateY(-145px); } }
+@keyframes blind-lift { 0%, 40% { transform: scaleY(1); } 75%, 100% { transform: scaleY(.12); } }
+@keyframes water-spray { 0%, 30% { opacity: 0; } 40%, 70% { opacity: 1; } 85%, 100% { opacity: 0; } }
+@keyframes washing { 0% { transform: rotate(0); } 55%, 100% { transform: rotate(720deg); } }
+@keyframes power-down { 0%, 45% { opacity: 1; } 60%, 100% { opacity: .2; } }
+@media (max-width: 700px) {
+  .flow-demo { padding: 20px; }
+  .flow-steps { grid-template-columns: 1fr; }
+  .flow-step { min-height: 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-demo.is-playing .scene, .flow-demo.is-playing .scene * { animation: none !important; }
+}
