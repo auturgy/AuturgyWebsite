@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
 const output = new URL("../dist/", import.meta.url);
-const files = ["index.html", "automations.html", "protocols.html", "styles.css", "navigation.js", "script.js", "favicon.svg", "_headers"];
+const files = ["index.html", "automations.html", "protocols.html", "styles.css", "navigation.js", "script.js", "favicon.svg", "home-interior.webp", "connected-home.webp", "smart-home-control.webp", "_headers"];
 
 await mkdir(output, { recursive: true });
 const unexpected = (await readdir(output)).filter((name) => !files.includes(name));
