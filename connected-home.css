@@ -1,0 +1,24 @@
+.connected-home { margin: 0; min-width: 0; }
+.connected-home-frame { display: flex; justify-content: center; height: 500px; background: #e9e8e5; border-radius: 6px; }
+.connected-home-map { position: relative; width: min(100%, 371.09375px); align-self: center; }
+.connected-home-map > img { display: block; width: 100%; height: auto; }
+.home-hotspot summary { position: absolute; z-index: 3; width: 36px; height: 36px; transform: translate(-50%, -50%); border: 2px solid transparent; border-radius: 50%; cursor: pointer; list-style: none; }
+.home-hotspot summary::-webkit-details-marker { display: none; }
+.home-hotspot summary:hover, .home-hotspot summary:focus-visible, .home-hotspot[open] summary { border-color: #205a81; background: #b9d8ee55; outline: 2px solid #fff; outline-offset: 1px; }
+.home-bubble { position: absolute; z-index: 2; right: 8px; bottom: 8px; left: 8px; padding: 14px 16px; border: 1px solid #9dbed2; border-radius: 6px; background: #fff; box-shadow: 0 4px 18px #172b3b40; color: #172b3b; font-size: 13px; line-height: 1.5; }
+.home-bubble p { margin: 5px 0 0; }
+.connected-home figcaption { margin-top: 10px; color: #526977; font-size: 12px; line-height: 1.5; }
+.hotspot-light-upstairs summary { left: 15.7%; top: 19.7%; }
+.hotspot-blinds-bedroom summary { left: 35.3%; top: 13.9%; }
+.hotspot-temperature summary { left: 53.0%; top: 11.0%; }
+.hotspot-light-bathroom summary { left: 82.8%; top: 23.9%; }
+.hotspot-blinds-living summary { left: 8.4%; top: 32.0%; }
+.hotspot-water-bathroom summary { left: 90.1%; top: 35.4%; }
+.hotspot-connected summary { left: 51.1%; top: 38.0%; }
+.hotspot-water-laundry summary { left: 79.1%; top: 42.5%; }
+.hotspot-light-outdoor summary { left: 15.8%; top: 60.5%; }
+.hotspot-daylight summary { left: 62.6%; top: 70.1%; }
+.hotspot-garage summary { left: 90.8%; top: 67.9%; }
+@media (max-width: 700px) {
+  .connected-home-frame { height: auto; }
+}
