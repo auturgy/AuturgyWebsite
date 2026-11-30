@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A practical guide to the wireless, wired and network protocols used in home automation, including Zigbee, Z-Wave, Thread, Matter and MQTT.">
+    <meta name="theme-color" content="#f5f8fb">
+    <title>Home automation technologies | Auturgy</title>
+    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css?v=6">
+    <script src="navigation.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html#top" aria-label="Auturgy home">
+          <img class="brand-mark" src="favicon.svg?v=2" alt="" width="40" height="40">
+          <span>auturgy<span class="brand-dot">.</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="sr-only">Toggle navigation</span><span></span><span></span>
+        </button>
+        <nav class="navigation" id="primary-nav" aria-label="Main navigation">
+          <a href="index.html#services">What we do</a>
+          <a href="automations.html">Automation ideas</a>
+          <a href="protocols.html" aria-current="page">Technology</a>
+          <a href="index.html#approach">Our approach</a>
+          <a href="index.html#faq">FAQs</a>
+          <a class="button button-small button-dark" href="index.html#contact">Let's talk <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="ideas-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="status-dot"></span> HOW SMART DEVICES CONNECT</p>
+          <h1>Different tech.<br><em>One thoughtful home.</em></h1>
+          <p class="protocols-intro">Smart-home products communicate in different ways. Here’s a practical guide to the common technologies and what they can mean for your setup with <a class="inline-link" href="https://www.home-assistant.io/" target="_blank" rel="noopener noreferrer">Home Assistant<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          <a class="button button-dark" href="index.html#contact">Talk through your options <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <div><p class="eyebrow">TECHNOLOGY BRIEFS</p><h2>Pick what fits<br><em>your home.</em></h2></div>
+            <p>These technologies work at different layers. Some connect devices over radio; others carry data across a network or let systems exchange messages.</p>
+          </div>
+          <div class="protocols-grid">
+            <article class="protocol-card">
+              <span class="protocol-type">Wireless network</span>
+              <h3>Wi-Fi</h3>
+              <p>Connects devices to your existing home network. It’s common in cameras, appliances and mains-powered devices, and may need no separate radio hub.</p>
+              <ul><li>Convenient when reliable coverage is already available.</li><li>Many Wi-Fi devices depend on a vendor cloud or app; local control varies by product.</li><li>A large number of chatty devices can add load to a busy network.</li></ul>
+            </article>
+            <article class="protocol-card">
+              <span class="protocol-type">Wired network</span>
+              <h3>Ethernet</h3>
+              <p>A wired way to connect controllers, bridges, cameras and other network devices using IP.</p>
+              <ul><li>Stable connection without competing for wireless airtime.</li><li>Useful for fixed devices and network infrastructure.</li><li>Needs cabling and a suitable network port at the device.</li></ul>
+            </article>
+            <article class="protocol-card">
+              <span class="protocol-type">Low-power mesh radio</span>
+              <h3>Zigbee</h3>
+              <p>A low-power wireless protocol widely used by lights, plugs and sensors. A coordinator connects the Zigbee network to your automation controller.</p>
+              <ul><li>Mains-powered devices can often relay messages and extend the mesh.</li><li>Battery devices usually sleep to conserve power.</li><li>Radio channels, device firmware and supported features affect compatibility.</li></ul>
+            </article>
+            <article class="protocol-card">
+              <span class="protocol-type">Low-power mesh radio</span>
+              <h3>Z-Wave</h3>
+              <p>A low-power mesh technology used for products such as sensors, switches and locks. It needs a compatible controller or radio adapter.</p>
+              <ul><li>Uses sub-GHz frequencies, which differ by region.</li><li>Choose devices and controller hardware intended for Australia.</li><li>Mesh performance depends on placement and compatible always-powered devices.</li></ul>
+            </article>
+            <article class="protocol-card">
+              <span class="protocol-type">IP mesh network</span>
+              <h3>Thread</h3>
+              <p>A low-power IPv6 mesh network designed for connected devices. Thread is a network technology, not an automation language or the same thing as Matter.</p>
+              <ul><li>Uses a Thread border router to connect the mesh to other IP networks.</li><li>Many Thread devices are designed for low-power operation.</li><li>Border-router and controller compatibility matters during setup.</li></ul>
+            </article>
+            <article class="protocol-card">
+              <span class="protocol-type">Device interoperability standard</span>
+              <h3>Matter</h3>
+              <p>A smart-home application standard intended to help compatible products work across ecosystems. Matter devices communicate over Wi-Fi, Ethernet or Thread.</p>
+              <ul><li>Matter describes how compatible devices present and control features; it is not a radio.</li><li>Thread-based Matter products still need a suitable Thread border router.</li><li>Supported device types and features vary, so check the exact product and controller support.</li></ul>
+            </article>
+            <article class="protocol-card">
+              <span class="protocol-type">Short-range radio</span>
+              <h3>Bluetooth Low Energy</h3>
+              <p>Bluetooth Low Energy (BLE) is common in nearby sensors, presence devices and product setup. Some systems use a Bluetooth proxy to extend coverage.</p>
+              <ul><li>Useful for low-power devices and local proximity.</li><li>Range depends on walls, placement and nearby radio traffic.</li><li>It is usually a local connection rather than a whole-home mesh for general devices.</li></ul>
+            </article>
+            <article class="protocol-card">
+              <span class="protocol-type">Radio control</span>
+              <h3>433 MHz and other RF</h3>
+              <p>Some remotes, sensors and simple controls use proprietary radio-frequency signals. A compatible receiver or transmitter can sometimes bridge them into an automation system.</p>
+              <ul><li>Compatibility depends on the exact frequency, encoding and device.</li><li>Some controls are one-way, so the system may not know whether an action succeeded.</li><li>Do not rely on unverified or one-way RF devices for safety or security.</li></ul>
+            </article>
+            <article class="protocol-card">
+              <span class="protocol-type">Messaging over IP</span>
+              <h3>MQTT</h3>
+              <p>MQTT is a lightweight publish-and-subscribe messaging protocol. Devices and services exchange messages through a broker on the network.</p>
+              <ul><li>Often used to connect DIY devices, sensors and software integrations.</li><li>It carries messages over a network; it is not itself a radio technology.</li><li>Broker access controls and network security should be configured carefully.</li></ul>
+            </article>
+            <article class="protocol-card">
+              <span class="protocol-type">Building control bus</span>
+              <h3>KNX</h3>
+              <p>KNX is a building-automation standard often used in professionally installed wired systems. IP and radio options are also available.</p>
+              <ul><li>Can suit coordinated lighting, blinds and climate control in larger or renovated homes.</li><li>Typically requires compatible interfaces and installation planning.</li><li>Existing KNX equipment can often be integrated through a suitable interface.</li></ul>
+            </article>
+            <article class="protocol-card">
+              <span class="protocol-type">Equipment communication</span>
+              <h3>Modbus</h3>
+              <p>Modbus is commonly found in energy and building equipment, such as inverters, meters and HVAC systems. It can communicate over serial links or TCP/IP networks.</p>
+              <ul><li>Useful for reading detailed measurements and equipment status.</li><li>Integration depends on the device’s register map and connection type.</li><li>Incorrect writes can affect equipment; use documented settings and appropriate expertise.</li></ul>
+            </article>
+          </div>
+          <p class="protocols-note">Compatibility is specific to device models, firmware, radio region, hubs and software support, and can change over time. A protocol name on a box doesn’t guarantee that every feature works with every controller. For mains wiring, security systems or equipment controls, use appropriately qualified professionals and follow local requirements.</p>
+        </div>
+      </section>
+
+      <section class="contact">
+        <div class="container protocols-cta">
+          <p class="eyebrow"><span class="status-dot"></span> NOT SURE WHERE TO START?</p>
+          <h2>Let’s find the<br><em>right fit.</em></h2>
+          <p>Tell us what you already have and what you’d like your home to do. We can help you explore compatible options.</p>
+          <a class="button button-light" href="index.html#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <a class="brand" href="index.html#top" aria-label="Auturgy home"><img class="brand-mark" src="favicon.svg?v=2" alt="" width="40" height="40"><span>auturgy<span class="brand-dot">.</span></span></a>
+        <p>Thoughtful automation for everyday living.</p>
+        <div><span>© <span id="year">2026</span> Auturgy</span><a href="#top">Back to top ↑</a></div>
+      </div>
+      <div class="container footer-disclaimer">Auturgy is an independent home automation service and is not affiliated with <a class="inline-link" href="https://www.home-assistant.io/" target="_blank" rel="noopener noreferrer">Home Assistant<span class="sr-only"> (opens in a new tab)</span></a>.</div>
+    </footer>
+  </body>
+</html>
